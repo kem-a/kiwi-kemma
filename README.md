@@ -1,3 +1,5 @@
+# <img width="48" height="48" alt="kiwi_logo" src="https://github.com/user-attachments/assets/f7820666-899a-46b8-b022-d5349bb1731b" /> Kiwi (is not Apple)
+
 <!-- Row 1: install & reach -->
 [![Install on GNOME Extensions](https://img.shields.io/badge/Install_on-GNOME_Extensions-blue?logo=gnome)](https://extensions.gnome.org/extension/8276/kiwi-is-not-apple/)
 ![EGO Downloads](https://img.shields.io/gnome-extensions/dt/kiwi@kemma?logo=gnome&label=EGO%20downloads)
@@ -5,8 +7,6 @@
 ![License](https://img.shields.io/github/license/kem-a/kiwi-kemma)
 ![Latest release](https://img.shields.io/github/v/release/kem-a/kiwi-kemma?semver)
 ![Stars](https://img.shields.io/github/stars/kem-a/kiwi-kemma?style=social)
-
-# <img width="48" height="48" alt="kiwi_logo" src="https://github.com/user-attachments/assets/f7820666-899a-46b8-b022-d5349bb1731b" /> Kiwi (is not Apple)
 
 Kiwi is a GNOME Shell extension that mimics various macOS features. This extension provides a collection of small quality-of-life functionalities such as moving windows to new workspaces, adding the username to the quick menu, focusing launched windows, and more.
 
