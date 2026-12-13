@@ -788,6 +788,14 @@ msgstr "Kiwi Menu"
 msgid "MacOS style menu for GNOME"
 msgstr "GNOME 的 macOS 风格菜单"
 
+#: prefs.js:1058
+msgid "Kiwi Weather app"
+msgstr "Kiwi Weather app"
+
+#: prefs.js:1058
+msgid "Feature-rich macOS style weather app that replaces GNOME Weather"
+msgstr "功能丰富的 macOS 风格天气应用，可替代 GNOME Weather"
+
 #: prefs.js:1073
 msgid "AppManager"
 msgstr "AppManager"
@@ -796,13 +804,21 @@ msgstr "AppManager"
 msgid "MacOS style AppImage installer and management application"
 msgstr "MacOS 风格的 AppImage 安装和管理应用程序"
 
+#: prefs.js:1060
+msgid "Switchcraft"
+msgstr "Switchcraft"
+
+#: prefs.js:1060
+msgid "It follows the light/dark style and runs your commands and theme settings on every switch"
+msgstr "跟随浅色/深色样式，并在每次切换时运行你的命令和主题设置"
+
 #: prefs.js:1074
 msgid "Catalina Reloaded Icon Pack"
 msgstr "Catalina Reloaded Icon Pack"
 
 #: prefs.js:1074
-msgid "macOS Tahoe icon theme for Linux"
-msgstr "适用于 Linux 的 macOS Tahoe 图标主题"
+msgid "macOS Catalina icon theme for Linux"
+msgstr "适用于 Linux 的 macOS Catalina 图标主题"
 
 #: prefs.js:1075
 msgid "GDM Wallpaper"

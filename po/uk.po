@@ -840,6 +840,14 @@ msgstr "Панель-список Ківі"
 msgid "MacOS style menu for GNOME"
 msgstr "Панель керування у стилі macOS для GNOME"
 
+#: prefs.js:1058
+msgid "Kiwi Weather app"
+msgstr "Застосунок Kiwi Weather"
+
+#: prefs.js:1058
+msgid "Feature-rich macOS style weather app that replaces GNOME Weather"
+msgstr "Багатофункціональний застосунок погоди у стилі macOS, що замінює GNOME Weather"
+
 #: prefs.js:1073
 msgid "AppManager"
 msgstr "Розпорядник AppImage"
@@ -848,13 +856,21 @@ msgstr "Розпорядник AppImage"
 msgid "MacOS style AppImage installer and management application"
 msgstr "Встановлювач та засіб керування AppImage у стилі macOS"
 
+#: prefs.js:1060
+msgid "Switchcraft"
+msgstr "Switchcraft"
+
+#: prefs.js:1060
+msgid "It follows the light/dark style and runs your commands and theme settings on every switch"
+msgstr "Стежить за світлим/темним стилем і виконує ваші команди та налаштування теми під час кожного перемикання"
+
 #: prefs.js:1074
 msgid "Catalina Reloaded Icon Pack"
 msgstr "Catalina Reloaded Icon Pack"
 
 #: prefs.js:1074
-msgid "macOS Tahoe icon theme for Linux"
-msgstr "Тема піктограм macOS Tahoe для Linux"
+msgid "macOS Catalina icon theme for Linux"
+msgstr "Тема піктограм macOS Catalina для Linux"
 
 #: prefs.js:1075
 msgid "GDM Wallpaper"

@@ -840,6 +840,14 @@ msgstr "Kiwi Menu"
 msgid "MacOS style menu for GNOME"
 msgstr "macOS stiliaus meniu GNOME aplinkai"
 
+#: prefs.js:1058
+msgid "Kiwi Weather app"
+msgstr "Kiwi Weather app"
+
+#: prefs.js:1058
+msgid "Feature-rich macOS style weather app that replaces GNOME Weather"
+msgstr "Funkcijų gausi macOS stiliaus orų programa, pakeičianti GNOME Weather"
+
 #: prefs.js:1073
 msgid "AppManager"
 msgstr "AppManager"
@@ -848,13 +856,21 @@ msgstr "AppManager"
 msgid "MacOS style AppImage installer and management application"
 msgstr "MacOS stiliaus AppImage diegimo ir valdymo programa"
 
+#: prefs.js:1060
+msgid "Switchcraft"
+msgstr "Switchcraft"
+
+#: prefs.js:1060
+msgid "It follows the light/dark style and runs your commands and theme settings on every switch"
+msgstr "Seka šviesų/tamsų stilių ir kiekvieno perjungimo metu vykdo jūsų komandas bei temos nustatymus"
+
 #: prefs.js:1074
 msgid "Catalina Reloaded Icon Pack"
 msgstr "Catalina Reloaded Icon Pack"
 
 #: prefs.js:1074
-msgid "macOS Tahoe icon theme for Linux"
-msgstr "macOS Tahoe piktogramų tema Linux sistemai"
+msgid "macOS Catalina icon theme for Linux"
+msgstr "macOS Catalina piktogramų tema Linux sistemai"
 
 #: prefs.js:1075
 msgid "GDM Wallpaper"

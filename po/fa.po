@@ -840,6 +840,14 @@ msgstr "Kiwi Menu"
 msgid "MacOS style menu for GNOME"
 msgstr "منوی به سبک مک‌اواس برای گنوم"
 
+#: prefs.js:1058
+msgid "Kiwi Weather app"
+msgstr "Kiwi Weather app"
+
+#: prefs.js:1058
+msgid "Feature-rich macOS style weather app that replaces GNOME Weather"
+msgstr "برنامه هواشناسی پرامکانات به سبک macOS که جایگزین GNOME Weather می‌شود"
+
 #: prefs.js:1073
 msgid "AppManager"
 msgstr "AppManager"
@@ -848,13 +856,21 @@ msgstr "AppManager"
 msgid "MacOS style AppImage installer and management application"
 msgstr "برنامه نصب و مدیریت AppImage به سبک MacOS"
 
+#: prefs.js:1060
+msgid "Switchcraft"
+msgstr "Switchcraft"
+
+#: prefs.js:1060
+msgid "It follows the light/dark style and runs your commands and theme settings on every switch"
+msgstr "از سبک روشن/تیره پیروی می‌کند و در هر تغییر، فرمان‌ها و تنظیمات پوسته شما را اجرا می‌کند"
+
 #: prefs.js:1074
 msgid "Catalina Reloaded Icon Pack"
 msgstr "Catalina Reloaded Icon Pack"
 
 #: prefs.js:1074
-msgid "macOS Tahoe icon theme for Linux"
-msgstr "تم آیکون macOS Tahoe برای لینوکس"
+msgid "macOS Catalina icon theme for Linux"
+msgstr "تم آیکون macOS Catalina برای لینوکس"
 
 #: prefs.js:1075
 msgid "GDM Wallpaper"

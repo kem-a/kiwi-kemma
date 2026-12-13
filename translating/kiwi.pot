@@ -790,6 +790,14 @@ msgstr ""
 msgid "MacOS style menu for GNOME"
 msgstr ""
 
+#: prefs.js:1058
+msgid "Kiwi Weather app"
+msgstr ""
+
+#: prefs.js:1058
+msgid "Feature-rich macOS style weather app that replaces GNOME Weather"
+msgstr ""
+
 #: prefs.js:1073
 msgid "AppManager"
 msgstr ""
@@ -798,12 +806,20 @@ msgstr ""
 msgid "MacOS style AppImage installer and management application"
 msgstr ""
 
+#: prefs.js:1060
+msgid "Switchcraft"
+msgstr ""
+
+#: prefs.js:1060
+msgid "It follows the light/dark style and runs your commands and theme settings on every switch"
+msgstr ""
+
 #: prefs.js:1074
 msgid "Catalina Reloaded Icon Pack"
 msgstr ""
 
 #: prefs.js:1074
-msgid "macOS Tahoe icon theme for Linux"
+msgid "macOS Catalina icon theme for Linux"
 msgstr ""
 
 #: prefs.js:1075
