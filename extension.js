@@ -26,6 +26,7 @@ import { enable as lockIconEnable, disable as lockIconDisable } from './apps/loc
 import { enable as transparentMoveEnable, disable as transparentMoveDisable } from './apps/transparentMove.js';
 import { enable as batteryPercentageEnable, disable as batteryPercentageDisable } from './apps/batteryPercentage.js';
 import { enable as calendarEnable, disable as calendarDisable } from './apps/calendar.js';
+import { enable as kiwiWeatherEnable, disable as kiwiWeatherDisable } from './apps/kiwiWeather.js';
 import { enable as windowTitleEnable, disable as windowTitleDisable } from './apps/windowTitle.js';
 import { enable as windowControlsEnable, disable as windowControlsDisable } from './apps/windowControls.js';
 import { enable as panelHoverEnable, disable as panelHoverDisable } from './apps/panelHover.js';
@@ -308,6 +309,9 @@ export default class KiwiExtension extends Extension {
             focusLaunchedWindowEnable();
 
         this._on_settings_changed(null);
+
+        // No setting: it shows only what the Kiwi Weather app asks for, and nothing without it
+        kiwiWeatherEnable();
     }
 
     disable() {
@@ -331,6 +335,7 @@ export default class KiwiExtension extends Extension {
         transparentMoveDisable();
         batteryPercentageDisable();
         calendarDisable();
+        kiwiWeatherDisable();
         windowTitleDisable();
         windowControlsDisable();
         panelHoverDisable();

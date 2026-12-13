@@ -1055,9 +1055,11 @@ export default class KiwiPreferences extends ExtensionPreferences {
 
         const moreProjects = [
             { title: _('Kiwi Menu'), subtitle: _('MacOS style menu for GNOME'), url: 'https://github.com/kem-a/Kiwi-Menu' },
+            { title: _('Kiwi Weather app'), subtitle: _('Feature-rich macOS style weather app that replaces GNOME Weather'), url: 'https://github.com/kem-a/kiwi-weather' },
             { title: _('AppManager'), subtitle: _('MacOS style AppImage installer and management application'), url: 'https://github.com/kem-a/AppManager' },
-            { title: _('Catalina Reloaded Icon Pack'), subtitle: _('macOS Tahoe icon theme for Linux'), url: 'https://github.com/kem-a/Catalina-reloaded' },
+            { title: _('Switchcraft'), subtitle: _('It follows the light/dark style and runs your commands and theme settings on every switch'), url: 'https://github.com/kem-a/switchcraft' },
             { title: _('GDM Wallpaper'), subtitle: _('Set custom GDM login screen wallpaper'), url: 'https://github.com/kem-a/gnome-gdm-wallpaper' },
+            { title: _('Catalina Reloaded Icon Pack'), subtitle: _('macOS Catalina icon theme for Linux'), url: 'https://github.com/kem-a/Catalina-reloaded' },
         ];
 
         moreProjects.forEach((project) => {
@@ -1078,11 +1080,10 @@ export default class KiwiPreferences extends ExtensionPreferences {
         const recommendedExtensions = [
             { title: 'Dash to Dock', author: 'michele_g', url: 'https://extensions.gnome.org/extension/307/' },
             { title: 'Superbar', author: 'Furkan-rgb', url: 'https://github.com/Furkan-rgb/superbar' },
-            { title: 'Compiz alike magic lamp effect', author: 'hermes83', url: 'https://extensions.gnome.org/extension/3740/' }, 
-            { title: 'AppIndicator Support', author: '3v1n0', url: 'https://extensions.gnome.org/extension/615/' },
+            { title: 'Better Tray Icons', author: 'NexaKnight', url: 'https://extensions.gnome.org/extension/9975/better-tray-icons/' },
             { title: 'Blur My Shell', author: 'aunetx', url: 'https://github.com/aunetx/blur-my-shell' },
-            { title: 'Light Style', author: 'fmuellner', url: 'https://extensions.gnome.org/extension/6198/' },
-            { title: 'Weather or Not', author: 'somepaulo', url: 'https://extensions.gnome.org/extension/5660/' },
+            { title: 'Panel corners', author: 'aunetx', url: 'https://extensions.gnome.org/extension/4805/panel-corners/' },
+            { title: 'Compiz alike magic lamp effect', author: 'hermes83', url: 'https://extensions.gnome.org/extension/3740/' },
         ];
 
         recommendedExtensions.forEach((rec) => {
