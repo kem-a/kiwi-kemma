@@ -269,11 +269,10 @@ export function disableDragRestore() {
     for (const win of global.display.get_tab_list(Meta.TabList.NORMAL, null))
         delete win._kiwiRestore;
 
-    if (!_grabOpBeginId)
-        return;
-
-    global.display.disconnect(_grabOpBeginId);
-    _grabOpBeginId = null;
+    if (_grabOpBeginId) {
+        global.display.disconnect(_grabOpBeginId);
+        _grabOpBeginId = null;
+    }
 }
 
 // Miniature screen with one filled pane per window, drawn from the layout fractions.

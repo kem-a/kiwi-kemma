@@ -195,17 +195,16 @@ export function enable() {
 }
 
 export function disable() {
-    if (!section)
-        return;
-
-    cancellable.cancel();
+    cancellable?.cancel();
     if (proxy?.g_name_owner)
         announce(false);
     proxySignals.forEach(id => proxy.disconnect(id));
-    weatherItem.disconnect(weatherItemShowId);
-    section.destroy();
-    button.destroy();
-    weatherItem.visible = weatherItem._weatherClient.available;
+    if (weatherItemShowId)
+        weatherItem.disconnect(weatherItemShowId);
+    section?.destroy();
+    button?.destroy();
+    if (weatherItem)
+        weatherItem.visible = weatherItem._weatherClient.available;
 
     button = buttonIcon = buttonLabel = null;
     section = titleLabel = placeLabel = grid = null;
