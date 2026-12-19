@@ -55,6 +55,16 @@ function queueSync() {
     });
 }
 
+function stopWatching() {
+    for (const [object, id] of signals)
+        object.disconnect(id);
+    signals = [];
+    if (syncIdleId) {
+        GLib.Source.remove(syncIdleId);
+        syncIdleId = null;
+    }
+}
+
 export function registerIndicator(role, indicator) {
     indicators.set(role, indicator);
     if (!signals.length) {
@@ -62,6 +72,9 @@ export function registerIndicator(role, indicator) {
         signals = [
             [box, box.connect('child-added', queueSync)],
             [box, box.connect('child-removed', queueSync)],
+            // Shutdown destroys the panel without disabling extensions, and a
+            // sync queued by that would run on disposed containers.
+            [box, box.connect('destroy', stopWatching)],
             [Main.extensionManager, Main.extensionManager.connect('extension-state-changed',
                 (_manager, extension) => {
                     if (extension.uuid === GLOBAL_MENU_UUID)
@@ -79,11 +92,5 @@ export function unregisterIndicator(role) {
         return;
     }
 
-    for (const [object, id] of signals)
-        object.disconnect(id);
-    signals = [];
-    if (syncIdleId) {
-        GLib.Source.remove(syncIdleId);
-        syncIdleId = null;
-    }
+    stopWatching();
 }
