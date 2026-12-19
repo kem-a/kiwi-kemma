@@ -9,7 +9,11 @@ import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+
+// Clutter.ClickGesture replaced Clutter.ClickAction in GNOME 49.
+const SHELL_HAS_CLICK_GESTURE = parseInt(Config.PACKAGE_VERSION) >= 49;
 
 const BUS_NAME = 'com.github.KiwiWeather';
 const OBJECT_PATH = '/com/github/KiwiWeather';
@@ -107,8 +111,8 @@ function buildButton() {
     box.add_child(buttonLabel);
     button.add_child(box);
     // A menu-less panel button has no click handling of its own
-    const click = new Clutter.ClickGesture();
-    click.connect('recognize', openApp);
+    const click = SHELL_HAS_CLICK_GESTURE ? new Clutter.ClickGesture() : new Clutter.ClickAction();
+    click.connect(SHELL_HAS_CLICK_GESTURE ? 'recognize' : 'clicked', openApp);
     button.add_action(click);
     button.visible = false;
     const index = Main.panel._rightBox.get_children().indexOf(Main.panel.statusArea.quickSettings.container);

@@ -62,11 +62,11 @@ Requires [Dash to Dock](https://extensions.gnome.org/extension/307/), except Lau
 - [**Kiwi Menu**](https://extensions.gnome.org/extension/8697/) by kem-a (Me)
 - [**Dash to Dock**](https://extensions.gnome.org/extension/307/) by michele_g
 - [**Superbar**](https://github.com/Furkan-rgb/superbar) by Furkan-rgb
-- [**Compiz alike magic lamp effect**](https://extensions.gnome.org/extension/3740/) by hermes83
 - [**Better Tray Icons**](https://extensions.gnome.org/extension/9975/better-tray-icons/) by NexaKnight
 - [**Blur My Shell**](https://github.com/aunetx/blur-my-shell) by aunetx
-- [**Light Style**](https://extensions.gnome.org/extension/6198/) by fmuellner
-- [**Weather or Not**](https://extensions.gnome.org/extension/5660/) by somepaulo
+- [**Panel corners**](https://extensions.gnome.org/extension/4805/panel-corners/) by aunetx
+- [**Compiz alike magic lamp effect**](https://extensions.gnome.org/extension/3740/) by hermes83
+  
 </details>
 
 ## Known Issues
@@ -87,6 +87,7 @@ flatpak override --user --filesystem=xdg-config/gtk-4.0:ro
 flatpak override --user --filesystem=xdg-config/environment.d/:ro
 flatpak override --user --filesystem=$HOME/.local/share/gnome-shell/extensions/kiwi@kemma/:ro
 ```
+
 </details>
 
 ## Contributing Translations
