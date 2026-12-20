@@ -31,6 +31,7 @@ let themeUpdateIdleId = 0; // one-shot idle in forceThemeUpdate
 let colorSchemeIdleId = 0; // one-shot idle after color-scheme change
 let themeChangedIdleId = 0; // one-shot idle after a stylesheet swap
 let ownBackground = ''; // background declaration we keep on the panel
+let styleRestores = 0; // times it was put back since the last safety check
 let panelStyleSignal;
 let themeContextSignal;
 
@@ -45,6 +46,7 @@ let contentIcons = new WeakMap(); // St.ImageContent | Gio.BytesIcon -> 'light' 
 const SAMPLE_SIZE = 32; // wallpaper is downscaled to this before sampling
 const SAMPLE_ROWS = 4;  // top rows only — that's what sits behind the panel
 const LIGHT_THRESHOLD = 0.45;
+const MAX_STYLE_RESTORES = 10; // per safety check
 const DARKEN_EFFECT = 'kiwi-tray-darken';
 const LIGHTEN_EFFECT = 'kiwi-tray-lighten';
 const ICON_SAMPLE_SIZE = 24;
@@ -515,12 +517,25 @@ function setPanelBackground(declaration) {
     const panel = Main.panel;
     ownBackground = declaration;
 
+    // Other extensions keep declarations here too. Blur my Shell moves its own
+    // last and drops the final ';', so compare the background alone: insisting
+    // on the exact string makes both notify::style handlers loop forever.
     const current = panel.get_style() ?? '';
-    const base = current.replace(/background-color:[^;]*;\s*/g, '');
-    const wanted = `${base}${declaration}`;
-    if (current !== wanted) {
-        panel.set_style(wanted);
-    }
+    const found = current.match(/background-color:[^;]*/g) ?? [];
+    if (found.join(';') === declaration.replace(/;$/, ''))
+        return false;
+
+    const base = current.replace(/background-color:[^;]*(;\s*|$)/g, '').trim();
+    const glue = base && declaration && !base.endsWith(';') ? '; ' : '';
+    panel.set_style(`${base}${glue}${declaration}`);
+    return true;
+}
+
+// Capped, so an extension that keeps removing our background cannot trap the
+// shell in an endless loop with us.
+function restorePanelBackground() {
+    if (ownBackground && styleRestores < MAX_STYLE_RESTORES && setPanelBackground(ownBackground))
+        styleRestores++;
 }
 
 function _cancelNoTransitionIdle() {
@@ -848,10 +863,7 @@ export function enable(_settings) {
     settings = _settings;
 
     originalStyle = Main.panel.get_style();
-    panelStyleSignal = Main.panel.connect('notify::style', () => {
-        if (ownBackground)
-            setPanelBackground(ownBackground);
-    });
+    panelStyleSignal = Main.panel.connect('notify::style', restorePanelBackground);
     interfaceSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
     interfaceSettingsSignal = interfaceSettings.connect('changed::color-scheme', () => {
         updateWallpaperLightness();
@@ -896,6 +908,8 @@ export function enable(_settings) {
 
     // Lightweight periodic safety check (every 2s) to catch missed transitions (uses full logic)
     safetyIntervalId = GLib.timeout_add(GLib.PRIORITY_LOW, 2000, () => {
+        styleRestores = 0;
+        restorePanelBackground();
         checkWindowTouchingPanel();
         return GLib.SOURCE_CONTINUE;
     });
@@ -936,6 +950,7 @@ export function disable() {
         themeChangedIdleId = 0;
     }
     ownBackground = '';
+    styleRestores = 0;
     
     settingsSignals.forEach(signal => {
         settings.disconnect(signal);
