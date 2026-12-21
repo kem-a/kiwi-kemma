@@ -25,7 +25,10 @@ export function enable() {
     if (_origShouldAnimateActor)
         return;
 
-    _origShouldAnimateActor = Main.wm._shouldAnimateActor;
+    // Captured per wrapper: one another extension restores after our disable()
+    // must still reach GNOME's original, not null or itself.
+    const orig = Main.wm._shouldAnimateActor;
+    _origShouldAnimateActor = orig;
 
     // _shouldAnimateActor() is the last hook before actor.ease(). The
     // 'map'/'destroy' handlers are bound at shell startup, so reassigning
@@ -33,7 +36,7 @@ export function enable() {
     // dynamically-dispatched helper does. We keep GNOME's own onStopped
     // completion callback intact and only rewrite the ease params.
     Main.wm._shouldAnimateActor = function (actor, types) {
-        const shouldAnimate = _origShouldAnimateActor.call(this, actor, types);
+        const shouldAnimate = orig.call(this, actor, types);
         if (!shouldAnimate || _patched.has(actor))
             return shouldAnimate;
 
