@@ -8,6 +8,7 @@
 
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
+import Graphene from 'gi://Graphene';
 import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 
@@ -35,7 +36,8 @@ let _touchpadGesture = null;
 let _controls = null;
 let _smoothTimeline = null;
 let _smoothTarget = 0;
-let _smoothStep = 0;
+let _smoothVelocity = 0;
+let _frameMs = 0;
 
 // Replaces the C base class allocation, which offsets and oversizes the wallpaper so
 // only the work-area crop stays visible.
@@ -170,12 +172,17 @@ function applyPatches() {
         const diff = _smoothTarget - adjustment.value;
         if (Math.abs(diff) < 0.001) {
             adjustment.value = _smoothTarget;
-            _smoothStep = 0;
+            _smoothVelocity = 0;
             timeline.stop();
             return;
         }
-        _smoothStep = diff * (1 - Math.exp(-timeline.get_delta() / SWIPE_SMOOTHING_MS));
-        adjustment.value += _smoothStep;
+        const delta = timeline.get_delta();
+        const step = diff * (1 - Math.exp(-delta / SWIPE_SMOOTHING_MS));
+        if (delta > 0) {
+            _smoothVelocity = step / delta;
+            _frameMs = delta;
+        }
+        adjustment.value += step;
     });
     _controls.gestureProgress = progress => {
         _smoothTarget = progress;
@@ -194,15 +201,24 @@ function applyPatches() {
         }
         duration = Math.max(RELEASE_MIN_MS,
             Math.clamp(duration, distance * RELEASE_FASTEST_MS, distance * RELEASE_SLOWEST_MS));
+        // Already heading there fast: shorten so the curve can keep the speed.
+        if (_smoothVelocity * remaining > 0)
+            duration = Math.min(duration, 3 * remaining / _smoothVelocity);
         origGestureEnd.call(this, target, duration, onComplete);
 
-        // Stock EASE_OUT_CUBIC bursts at 3x speed. Snapping back or releasing a still finger
-        // starts from rest; continuing the swipe keeps a gentler ease-out.
-        const mode = _smoothStep * remaining > 0
-            ? Clutter.AnimationMode.EASE_OUT_QUAD
-            : Clutter.AnimationMode.EASE_IN_OUT_QUAD;
-        adjustment.get_transition('value')?.set_progress_mode(mode);
-        _smoothStep = 0;
+        // Start the release at the on-screen speed and end at rest. Above 3 the curve
+        // overshoots the target; below -1 it runs on visibly against a reversal.
+        const slope = Math.clamp(_smoothVelocity * duration / remaining, -1, 3);
+        _smoothVelocity = 0;
+        // No transition when animations are off.
+        const transition = adjustment.get_transition('value');
+        if (!transition)
+            return;
+        transition.set_cubic_bezier_progress(
+            new Graphene.Point({ x: 1 / 3, y: slope / 3 }),
+            new Graphene.Point({ x: 2 / 3, y: 1 }));
+        // The first tick runs at elapsed 0 and would repeat the last gesture frame.
+        transition.advance(Math.min(_frameMs, 1000 / 60));
     };
 }
 
