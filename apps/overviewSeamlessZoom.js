@@ -32,6 +32,8 @@ let _controlsLayout = null;
 let _origComputeBox = null;
 let _injections = null;
 let _touchpadGesture = null;
+let _swipeTracker = null;
+let _origTrackerEmit = null;
 let _controls = null;
 let _smoothTimeline = null;
 let _smoothTarget = 0;
@@ -150,12 +152,38 @@ function applyPatches() {
 
     // The tracker binds its handlers at construction, so scale the distance where the
     // touchpad gesture emits it. Touchscreen swipes keep 1:1 tracking.
-    _touchpadGesture = Main.overview._swipeTracker._touchpadGesture;
+    _swipeTracker = Main.overview._swipeTracker;
+    _touchpadGesture = _swipeTracker._touchpadGesture;
     const origEmit = _touchpadGesture.emit;
     _touchpadGesture.emit = function (name, ...args) {
         if (name === 'update' || name === 'end')
             args[args.length - 1] *= SWIPE_DISTANCE_SCALE;
         return origEmit.call(this, name, ...args);
+    };
+
+    // GNOME 51 Overview binds _gestureEnd at construction. HIDDEN may only move
+    // to SHOWING, and _gestureUpdate ignores progress 0, so a cancelled swipe or
+    // a flick that snaps on release throws. Intercept the tracker end signal
+    // before that bound handler runs.
+    _origTrackerEmit = _swipeTracker.emit;
+    _swipeTracker.emit = function (name, ...args) {
+        if (name === 'end' && Main.overview._shownState === 'HIDDEN') {
+            const duration = args[0];
+            const endProgress = args[1];
+            if (endProgress === 0) {
+                const overview = Main.overview;
+                overview._shown = false;
+                overview._visibleTarget = false;
+                overview._overview.controls.gestureEnd(endProgress, duration, () => {
+                    overview._visible = false;
+                    overview._animationInProgress = false;
+                    overview._syncGrab();
+                });
+                return false;
+            }
+            Main.overview._gestureUpdate(this, endProgress);
+        }
+        return _origTrackerEmit.call(this, name, ...args);
     };
 
     // Ease toward the finger position on the frame clock instead of jumping per event.
@@ -241,10 +269,14 @@ export function disable() {
     delete _controls?.gestureProgress;
     delete _controls?.gestureEnd;
     delete _touchpadGesture?.emit;
+    if (_swipeTracker && _origTrackerEmit)
+        _swipeTracker.emit = _origTrackerEmit;
 
     _smoothTimeline = null;
     _controls = null;
     _touchpadGesture = null;
+    _swipeTracker = null;
+    _origTrackerEmit = null;
     _controlsLayout = null;
     _origComputeBox = null;
 }
