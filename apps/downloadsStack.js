@@ -5,9 +5,11 @@
 // pile of those same thumbnails, kept in step by a file monitor.
 
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -74,6 +76,21 @@ const sources = { dockSearch: 0, refresh: 0 };
 // A re-place has to land on a frame boundary, not whenever the main loop next
 // goes idle, so it is a compositor later and stays out of the table above
 let replaceLater = 0;
+
+/**
+ * Paints an actor to a texture, like offscreen_redirect does, but
+ * blends the pixels when that texture is drawn at an angle. At 100% scaling
+ * GNOME takes the nearest pixel instead, which leaves tilted names and pictures
+ * with rough edges.
+ */
+const SmoothTilt = GObject.registerClass(
+class KiwiSmoothTilt extends Clutter.OffscreenEffect {
+    vfunc_paint_target(node, paintContext) {
+        this.get_pipeline()?.set_layer_filters(0,
+            Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+        super.vfunc_paint_target(node, paintContext);
+    }
+});
 
 /* ------------------------------------------------------------- file list */
 
@@ -209,7 +226,7 @@ function _fileIcon(info, size) {
         const texture = St.TextureCache.get_default().load_file_async(
             Gio.File.new_for_path(thumbnail),
             Math.round(imageWidth * fit), Math.round(imageHeight * fit),
-            scaleFactor(), 1);
+            scaleFactor(), _sharpness());
         // A thumbnailer that pads its canvas to a square draws the paper and
         // its shadow into the picture, with a transparent margin around it;
         // matting that would fill it white. Only frame edge-to-edge pictures.
@@ -225,11 +242,12 @@ function _fileIcon(info, size) {
         // Smooth the frame's edges where it is turned, but only once the
         // picture has arrived: an offscreen effect on a zero-sized actor asks
         // Cogl for an empty viewport, which it warns about
+        const smooth = new SmoothTilt({ enabled: false });
+        frame.add_effect(smooth);
         frame.connect('notify::allocation', () => {
             const allocation = frame.get_allocation_box();
-            frame.offscreen_redirect =
-                allocation.get_width() >= 1 && allocation.get_height() >= 1
-                    ? Clutter.OffscreenRedirect.ALWAYS : 0;
+            smooth.enabled =
+                allocation.get_width() >= 1 && allocation.get_height() >= 1;
         });
         box.add_child(frame);
     } else {
@@ -241,6 +259,17 @@ function _fileIcon(info, size) {
     }
 
     return box;
+}
+
+/**
+ * How many real pixels there are to a logical one, rounded up, on
+ * the most enlarged screen. Without it, thumbnails are loaded at 100% and then
+ * stretched, which looks blurry on a screen set to 125% or more.
+ */
+function _sharpness() {
+    const scales = Main.layoutManager.monitors.map(({ index }) =>
+        global.display.get_monitor_scale(index));
+    return Math.ceil(Math.max(1, ...scales) / scaleFactor());
 }
 
 function _displayName(info) {
@@ -371,7 +400,7 @@ function _animateRowIn(row, index) {
         // turned actor rasterizes into the pill's corners, but doing it while
         // the row moves rebuilds that texture every frame and the fan flickers
         onComplete: () => {
-            row.offscreen_redirect = Clutter.OffscreenRedirect.ALWAYS;
+            row.add_effect_with_name('kiwi-smooth-tilt', new SmoothTilt());
         },
     });
 }
@@ -601,7 +630,7 @@ function _closeFan() {
         const [pivotX, pivotY] = _rowPivot(row);
         const { start, card } = row;
         const delay = (rows.length - 1 - index) * ROW_STAGGER;
-        row.offscreen_redirect = 0;
+        row.remove_effect_by_name('kiwi-smooth-tilt');
         row.label.ease({
             opacity: 0,
             duration: ROW_ANIMATION,
